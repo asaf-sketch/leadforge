@@ -1,4 +1,4 @@
-import { ArrowRight, Clock } from "lucide-react";
+import { Clock, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -32,14 +32,20 @@ const posts = [
   },
 ];
 
+const categoryColors: Record<string, string> = {
+  Strategy: "text-indigo-600 bg-indigo-50 border-indigo-100",
+  Deliverability: "text-violet-600 bg-violet-50 border-violet-100",
+  Targeting: "text-amber-600 bg-amber-50 border-amber-100",
+};
+
 export default function BlogPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fafaf9]">
       <Navbar />
 
       <div className="mx-auto max-w-3xl px-6 py-20">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-600 mb-4">Blog</p>
-        <h1 className="text-4xl font-bold text-gray-900 tracking-tight mb-3">
+        <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-indigo-600 mb-3">Blog</p>
+        <h1 className="text-4xl font-black text-gray-900 tracking-tight mb-3">
           B2B Outreach That Works
         </h1>
         <p className="text-[15px] text-gray-500 mb-12 max-w-lg">
@@ -54,7 +60,7 @@ export default function BlogPage() {
               className="block py-8 group first:pt-0"
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${categoryColors[post.category] || "text-gray-600 bg-gray-50 border-gray-100"}`}>
                   {post.category}
                 </span>
                 <span className="flex items-center gap-1 text-[12px] text-gray-400">
@@ -62,13 +68,18 @@ export default function BlogPage() {
                   {post.readTime}
                 </span>
               </div>
-              <h2 className="text-lg font-semibold text-gray-900 tracking-tight group-hover:text-emerald-600 transition-colors mb-2">
-                {post.title}
-              </h2>
-              <p className="text-[14px] text-gray-500 leading-relaxed mb-2">
-                {post.excerpt}
-              </p>
-              <span className="text-[12px] text-gray-400">{post.date}</span>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900 tracking-tight group-hover:text-indigo-600 transition-colors mb-2">
+                    {post.title}
+                  </h2>
+                  <p className="text-[14px] text-gray-500 leading-relaxed mb-2">
+                    {post.excerpt}
+                  </p>
+                  <span className="text-[12px] text-gray-400">{post.date}</span>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-gray-300 group-hover:text-indigo-500 transition-colors shrink-0 mt-1" />
+              </div>
             </a>
           ))}
         </div>

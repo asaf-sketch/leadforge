@@ -71,28 +71,32 @@ function OnboardingForm() {
   /* ── Success State ──────────────────────────────────────────── */
   if (done) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#0c0a14] flex items-center justify-center p-6">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 left-[20%] h-[400px] w-[400px] rounded-full bg-indigo-600/15 blur-[120px]" />
+          <div className="absolute bottom-20 right-[20%] h-[300px] w-[300px] rounded-full bg-violet-600/10 blur-[100px]" />
+        </div>
         <div className="relative max-w-lg w-full text-center">
-          <div className="w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-8">
-            <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center mx-auto mb-8 shadow-xl shadow-indigo-500/20">
+            <CheckCircle2 className="w-10 h-10 text-white" />
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 tracking-tight mb-3">
+          <h1 className="text-3xl font-black text-white tracking-tight mb-3">
             You&apos;re all set.
           </h1>
-          <p className="text-[15px] text-gray-500 leading-relaxed max-w-sm mx-auto mb-10">
+          <p className="text-[15px] text-gray-400 leading-relaxed max-w-sm mx-auto mb-10">
             Our AI is building your prospect list and writing personalized
             emails right now. Expect your first warm leads within{" "}
-            <span className="text-emerald-600 font-medium">48 hours</span>.
+            <span className="text-indigo-400 font-semibold">48 hours</span>.
           </p>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-8 text-left shadow-sm">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-600 mb-6">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-8 text-left">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-400 mb-6">
               What happens next
             </p>
 
             <div className="relative">
-              <div className="absolute left-[15px] top-4 bottom-4 w-px bg-gradient-to-b from-emerald-300 via-emerald-200 to-transparent" />
+              <div className="absolute left-[15px] top-4 bottom-4 w-px bg-gradient-to-b from-indigo-500 via-violet-500 to-transparent" />
 
               <div className="space-y-6">
                 {[
@@ -102,10 +106,10 @@ function OnboardingForm() {
                   { icon: Target, text: "Replies forwarded to you = warm leads" },
                 ].map((item) => (
                   <div key={item.text} className="relative flex items-center gap-4">
-                    <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-emerald-200 bg-white">
-                      <item.icon className="h-3.5 w-3.5 text-emerald-600" />
+                    <div className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-indigo-500/30 bg-[#0c0a14]">
+                      <item.icon className="h-3.5 w-3.5 text-indigo-400" />
                     </div>
-                    <span className="text-[14px] text-gray-600">{item.text}</span>
+                    <span className="text-[14px] text-gray-400">{item.text}</span>
                   </div>
                 ))}
               </div>
@@ -121,14 +125,17 @@ function OnboardingForm() {
   const step2Valid = form.targetIndustry && form.targetLocation && form.targetJobTitles;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#fafaf9] flex items-center justify-center p-6">
       <div className="relative w-full max-w-xl">
         {/* Logo */}
         <div className="flex items-center gap-2.5 mb-8">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50">
-            <Zap className="h-4 w-4 text-emerald-600" />
+          <div className="relative h-8 w-8">
+            <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 blur-sm opacity-40" />
+            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600">
+              <Zap className="h-4 w-4 text-white" />
+            </div>
           </div>
-          <span className="text-[15px] font-semibold text-gray-900 tracking-tight">
+          <span className="text-[16px] font-bold text-gray-900 tracking-tight">
             LeadForge
           </span>
         </div>
@@ -137,7 +144,7 @@ function OnboardingForm() {
         <div className="flex items-center gap-3 mb-8">
           <div className="flex items-center gap-2.5">
             <div className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold transition-all duration-300 ${
-              step >= 1 ? "bg-emerald-600 text-white" : "bg-gray-100 border border-gray-200 text-gray-400"
+              step >= 1 ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white" : "bg-gray-100 border border-gray-200 text-gray-400"
             }`}>
               {step > 1 ? <CheckCircle2 className="h-3.5 w-3.5" /> : "1"}
             </div>
@@ -146,11 +153,11 @@ function OnboardingForm() {
             </span>
           </div>
 
-          <div className={`flex-1 h-px transition-colors duration-300 ${step > 1 ? "bg-emerald-400" : "bg-gray-200"}`} />
+          <div className={`flex-1 h-px transition-colors duration-300 ${step > 1 ? "bg-indigo-400" : "bg-gray-200"}`} />
 
           <div className="flex items-center gap-2.5">
             <div className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold transition-all duration-300 ${
-              step >= 2 ? "bg-emerald-600 text-white" : "bg-gray-100 border border-gray-200 text-gray-400"
+              step >= 2 ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white" : "bg-gray-100 border border-gray-200 text-gray-400"
             }`}>
               2
             </div>
@@ -161,13 +168,13 @@ function OnboardingForm() {
         </div>
 
         {/* Form card */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 sm:p-10 shadow-xl shadow-gray-200/50">
+        <div className="rounded-[20px] border border-gray-200 bg-white p-8 sm:p-10 shadow-xl shadow-gray-200/40">
           {step === 1 && (
             <>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-600 mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 mb-3">
                 Step 1 of 2
               </p>
-              <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-1">
+              <h2 className="text-xl font-black text-gray-900 tracking-tight mb-1">
                 Tell us about your business
               </h2>
               <p className="text-[13px] text-gray-400 mb-8">
@@ -184,7 +191,7 @@ function OnboardingForm() {
                     Your Offer
                   </label>
                   <textarea
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-[14px] text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 transition-all duration-200 resize-none h-28"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-[14px] text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all duration-200 resize-none h-28"
                     placeholder="e.g. Daily office cleaning for businesses in the Dallas-Fort Worth area. Starting at $2,000/month."
                     value={form.offer}
                     onChange={(e) => update("offer", e.target.value)}
@@ -195,7 +202,7 @@ function OnboardingForm() {
               <button
                 onClick={() => setStep(2)}
                 disabled={!step1Valid}
-                className="group mt-8 w-full flex items-center justify-center gap-2.5 rounded-xl py-3.5 text-[14px] font-semibold transition-all duration-300 disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700"
+                className="group mt-8 w-full flex items-center justify-center gap-2.5 rounded-xl py-3.5 text-[14px] font-semibold transition-all duration-300 disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/25"
               >
                 Continue
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -205,10 +212,10 @@ function OnboardingForm() {
 
           {step === 2 && (
             <>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-600 mb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 mb-3">
                 Step 2 of 2
               </p>
-              <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-1">
+              <h2 className="text-xl font-black text-gray-900 tracking-tight mb-1">
                 Who is your ideal customer?
               </h2>
               <p className="text-[13px] text-gray-400 mb-8">
@@ -228,13 +235,13 @@ function OnboardingForm() {
                   type="checkbox"
                   checked={agreedToTerms}
                   onChange={(e) => setAgreedToTerms(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                  className="mt-0.5 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                 />
                 <span className="text-[12px] text-gray-500 leading-relaxed">
                   I agree to the{" "}
-                  <a href="/terms" target="_blank" className="text-emerald-600 underline hover:text-emerald-700">Terms of Service</a>,{" "}
-                  <a href="/privacy" target="_blank" className="text-emerald-600 underline hover:text-emerald-700">Privacy Policy</a>, and{" "}
-                  <a href="/refund-policy" target="_blank" className="text-emerald-600 underline hover:text-emerald-700">Refund Policy</a>.
+                  <a href="/terms" target="_blank" className="text-indigo-600 underline hover:text-indigo-700">Terms of Service</a>,{" "}
+                  <a href="/privacy" target="_blank" className="text-indigo-600 underline hover:text-indigo-700">Privacy Policy</a>, and{" "}
+                  <a href="/refund-policy" target="_blank" className="text-indigo-600 underline hover:text-indigo-700">Refund Policy</a>.
                   I understand this is a monthly subscription that automatically renews until cancelled.
                 </span>
               </label>
@@ -250,7 +257,7 @@ function OnboardingForm() {
                 <button
                   onClick={submit}
                   disabled={loading || !step2Valid || !agreedToTerms}
-                  className="group flex-1 flex items-center justify-center gap-2.5 rounded-xl py-3.5 text-[14px] font-semibold transition-all duration-300 disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700"
+                  className="group flex-1 flex items-center justify-center gap-2.5 rounded-xl py-3.5 text-[14px] font-semibold transition-all duration-300 disabled:bg-gray-100 disabled:text-gray-300 disabled:cursor-not-allowed bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/25"
                 >
                   {loading ? (
                     <>
@@ -304,7 +311,7 @@ function Field({
       </label>
       <input
         type="text"
-        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-[14px] text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 transition-all duration-200"
+        className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-[14px] text-gray-900 placeholder:text-gray-300 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all duration-200"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -318,8 +325,8 @@ export default function OnboardingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-emerald-600 animate-spin" />
+        <div className="min-h-screen bg-[#fafaf9] flex items-center justify-center">
+          <Loader2 className="w-6 h-6 text-indigo-600 animate-spin" />
         </div>
       }
     >

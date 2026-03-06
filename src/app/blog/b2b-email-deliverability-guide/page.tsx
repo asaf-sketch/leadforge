@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 
 export default function BlogPost() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fafaf9]">
       <Navbar />
 
       <article className="mx-auto max-w-2xl px-6 py-20">
@@ -13,7 +13,7 @@ export default function BlogPost() {
         </a>
 
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-[11px] font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Deliverability</span>
+          <span className="text-[11px] font-medium text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Deliverability</span>
           <span className="flex items-center gap-1 text-[12px] text-gray-400"><Clock className="w-3 h-3" /> 7 min read</span>
         </div>
 
@@ -105,7 +105,7 @@ export default function BlogPost() {
             Check weekly and adjust your sending patterns if you see reputation declining.
           </p>
 
-          <div className="mt-12 rounded-xl border border-emerald-100 bg-emerald-50/50 p-6">
+          <div className="mt-12 rounded-xl border border-indigo-100 bg-indigo-50/50 p-6">
             <p className="text-[14px] text-gray-700 font-medium mb-2">
               LeadForge handles deliverability for you.
             </p>
@@ -113,7 +113,7 @@ export default function BlogPost() {
               We manage domain setup, warm-up, authentication, and sending infrastructure. Your campaigns
               reach inboxes — we take care of the technical side.
             </p>
-            <a href="/api/stripe/checkout" className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-[13px] font-medium text-white hover:bg-emerald-700">
+            <a href="/api/stripe/checkout" className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-[13px] font-medium text-white hover:bg-indigo-700">
               Start Your Campaign <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>

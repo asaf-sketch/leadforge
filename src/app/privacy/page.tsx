@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fafaf9]">
       <Navbar />
 
       <div className="mx-auto max-w-3xl px-6 py-20">
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
               data controller for payment data. See{" "}
               <a
                 href="https://stripe.com/privacy"
-                className="text-emerald-600 underline"
+                className="text-indigo-600 underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -234,7 +234,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             To exercise any of these rights, contact us at{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">
               hello@leadforge.ai
             </a>
             . We will respond to your request within 30 days. If you are located in the EEA, you
@@ -250,7 +250,7 @@ export default function PrivacyPage() {
             age of 18. If we become aware that we have inadvertently collected personal data from a
             person under 18, we will take steps to delete that information promptly. If you believe
             we have collected data from a minor, please contact us immediately at{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">
               hello@leadforge.ai
             </a>
             .
@@ -284,7 +284,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             To exercise your California privacy rights, contact us at{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">
               hello@leadforge.ai
             </a>{" "}
             with the subject line &quot;CCPA Request.&quot; We will verify your identity and respond
@@ -311,7 +311,7 @@ export default function PrivacyPage() {
           <ul className="list-none pl-0 space-y-1">
             <li>
               <strong>Email:</strong>{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">
                 hello@leadforge.ai
               </a>
             </li>

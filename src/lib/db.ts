@@ -108,6 +108,47 @@ export interface CompanyGoals {
   monthlyNewClientGoal: number;
 }
 
+// ─── Frog Agent Types ─────────────────────────────────────────────────────────
+
+export interface FrogToolCall {
+  toolName: string;
+  input: Record<string, unknown>;
+  result: string;
+}
+
+export interface FrogMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  toolCalls?: FrogToolCall[];
+  timestamp: string;
+}
+
+export interface FrogConversation {
+  id: string;
+  title: string;
+  messages: FrogMessage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AutomationRun {
+  id: string;
+  type: "daily_pipeline" | "send_approved" | "follow_up";
+  status: "running" | "completed" | "failed";
+  startedAt: string;
+  completedAt: string | null;
+  summary: string;
+  triggeredBy: "cron" | "frog" | "admin";
+}
+
+export interface AutomationSchedule {
+  dailyPipelineEnabled: boolean;
+  dailyPipelineTime: string; // "09:00"
+  sendApprovedEnabled: boolean;
+  sendApprovedInterval: number; // minutes
+}
+
 export interface DB {
   clients: Client[];
   leads: Lead[];
@@ -117,6 +158,9 @@ export interface DB {
   emailQueue: EmailQueueItem[];
   metaOutreach: MetaOutreach[];
   companyGoals: CompanyGoals;
+  frogConversations: FrogConversation[];
+  automationRuns: AutomationRun[];
+  automationSchedule: AutomationSchedule;
 }
 
 // ─── Paths ───────────────────────────────────────────────────────────────────
@@ -138,6 +182,13 @@ const DEFAULT_GOALS: CompanyGoals = {
   monthlyNewClientGoal: 3,
 };
 
+const DEFAULT_AUTOMATION_SCHEDULE: AutomationSchedule = {
+  dailyPipelineEnabled: false,
+  dailyPipelineTime: "09:00",
+  sendApprovedEnabled: false,
+  sendApprovedInterval: 30,
+};
+
 const EMPTY_DB: DB = {
   clients: [],
   leads: [],
@@ -147,6 +198,9 @@ const EMPTY_DB: DB = {
   emailQueue: [],
   metaOutreach: [],
   companyGoals: DEFAULT_GOALS,
+  frogConversations: [],
+  automationRuns: [],
+  automationSchedule: DEFAULT_AUTOMATION_SCHEDULE,
 };
 
 const ACTIVITY_LOG_CAP = 5000;
@@ -167,6 +221,9 @@ export async function readDB(): Promise<DB> {
       emailQueue: data.emailQueue || [],
       metaOutreach: data.metaOutreach || [],
       companyGoals: { ...DEFAULT_GOALS, ...(data.companyGoals || {}) },
+      frogConversations: data.frogConversations || [],
+      automationRuns: data.automationRuns || [],
+      automationSchedule: { ...DEFAULT_AUTOMATION_SCHEDULE, ...(data.automationSchedule || {}) },
     };
   } catch {
     // File doesn't exist or is corrupt — initialize
@@ -457,4 +514,115 @@ export async function updateCompanyGoals(
   db.companyGoals = { ...db.companyGoals, ...updates };
   await writeDB(db);
   return db.companyGoals;
+}
+
+// ─── Frog Conversations ──────────────────────────────────────────────────────
+
+export async function getFrogConversations(): Promise<FrogConversation[]> {
+  const db = await readDB();
+  return [...db.frogConversations].sort(
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+  );
+}
+
+export async function getFrogConversation(id: string): Promise<FrogConversation | null> {
+  const db = await readDB();
+  return db.frogConversations.find((c) => c.id === id) || null;
+}
+
+export async function createFrogConversation(): Promise<FrogConversation> {
+  const db = await readDB();
+  const conv: FrogConversation = {
+    id: crypto.randomUUID(),
+    title: "New conversation",
+    messages: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  db.frogConversations.push(conv);
+  await writeDB(db);
+  return conv;
+}
+
+export async function addFrogMessage(
+  conversationId: string,
+  message: Omit<FrogMessage, "id" | "timestamp">
+): Promise<FrogMessage> {
+  const db = await readDB();
+  const conv = db.frogConversations.find((c) => c.id === conversationId);
+  if (!conv) throw new Error(`Conversation ${conversationId} not found`);
+
+  const msg: FrogMessage = {
+    ...message,
+    id: crypto.randomUUID(),
+    timestamp: new Date().toISOString(),
+  };
+  conv.messages.push(msg);
+  conv.updatedAt = new Date().toISOString();
+
+  // Auto-title from first user message
+  if (conv.messages.length === 1 && message.role === "user") {
+    conv.title = message.content.slice(0, 60) + (message.content.length > 60 ? "..." : "");
+  }
+
+  await writeDB(db);
+  return msg;
+}
+
+// ─── Automation Runs ─────────────────────────────────────────────────────────
+
+export async function getAutomationRuns(limit = 20): Promise<AutomationRun[]> {
+  const db = await readDB();
+  return [...db.automationRuns]
+    .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())
+    .slice(0, limit);
+}
+
+export async function addAutomationRun(
+  run: Omit<AutomationRun, "id" | "startedAt" | "completedAt">
+): Promise<AutomationRun> {
+  const db = await readDB();
+  const newRun: AutomationRun = {
+    ...run,
+    id: crypto.randomUUID(),
+    startedAt: new Date().toISOString(),
+    completedAt: null,
+  };
+  db.automationRuns.push(newRun);
+  // Keep max 100 runs
+  if (db.automationRuns.length > 100) {
+    db.automationRuns = db.automationRuns
+      .sort((a, b) => new Date(b.startedAt).getTime() - new Date(a.startedAt).getTime())
+      .slice(0, 100);
+  }
+  await writeDB(db);
+  return newRun;
+}
+
+export async function updateAutomationRun(
+  id: string,
+  updates: Partial<Pick<AutomationRun, "status" | "completedAt" | "summary">>
+): Promise<AutomationRun | null> {
+  const db = await readDB();
+  const idx = db.automationRuns.findIndex((r) => r.id === id);
+  if (idx === -1) return null;
+  db.automationRuns[idx] = { ...db.automationRuns[idx], ...updates };
+  await writeDB(db);
+  return db.automationRuns[idx];
+}
+
+// ─── Automation Schedule ─────────────────────────────────────────────────────
+
+export async function getAutomationSchedule(): Promise<AutomationSchedule> {
+  const db = await readDB();
+  return db.automationSchedule;
+}
+
+export async function updateAutomationSchedule(
+  updates: Partial<AutomationSchedule>
+): Promise<AutomationSchedule> {
+  const db = await readDB();
+  db.automationSchedule = { ...db.automationSchedule, ...updates };
+  await writeDB(db);
+  return db.automationSchedule;
 }

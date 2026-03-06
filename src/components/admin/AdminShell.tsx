@@ -12,6 +12,7 @@ import {
   Activity,
   Settings,
   TrendingUp,
+  Bot,
 } from "lucide-react";
 import { OverviewTab } from "./OverviewTab";
 import { ClientsTab } from "./ClientsTab";
@@ -19,6 +20,7 @@ import { EmailQueueTab } from "./EmailQueueTab";
 import { ActivityTab } from "./ActivityTab";
 import { SettingsTab } from "./SettingsTab";
 import { GrowthTab } from "./GrowthTab";
+import FrogTab from "./FrogTab";
 
 /* ── Types ────────────────────────────────────────────────────────── */
 
@@ -126,7 +128,7 @@ export interface CompanyGoals {
   monthlyNewClientGoal: number;
 }
 
-type Tab = "overview" | "clients" | "emails" | "activity" | "settings" | "growth";
+type Tab = "overview" | "clients" | "emails" | "activity" | "settings" | "growth" | "frog";
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "overview", label: "Overview", icon: <LayoutDashboard className="w-4 h-4" /> },
@@ -135,6 +137,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   { id: "activity", label: "Activity", icon: <Activity className="w-4 h-4" /> },
   { id: "settings", label: "Settings", icon: <Settings className="w-4 h-4" /> },
   { id: "growth", label: "Growth", icon: <TrendingUp className="w-4 h-4" /> },
+  { id: "frog", label: "Frog", icon: <Bot className="w-4 h-4" /> },
 ];
 
 /* ── Component ────────────────────────────────────────────────────── */
@@ -406,6 +409,9 @@ export default function AdminShell() {
             companyGoals={companyGoals}
             clients={clients}
           />
+        )}
+        {activeTab === "frog" && (
+          <FrogTab apiCall={apiCall} />
         )}
       </div>
     </div>

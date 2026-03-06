@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fafaf9]">
       <Navbar />
 
       <div className="mx-auto max-w-3xl px-6 py-20">
@@ -107,7 +107,7 @@ export default function TermsPage() {
           <h2 className="text-lg font-bold text-gray-900">7. Cancellation</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>You may cancel your subscription at any time by providing written notice via email to{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>{" "}
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>{" "}
               or through your account dashboard.</li>
             <li>Upon cancellation, your service will remain active until the end of your current billing period. You will continue to have access to your dashboard and campaign data during this time.</li>
             <li>No refunds will be issued for the current billing period upon cancellation. You have already received (or will continue to receive) services through the end of the paid period.</li>
@@ -166,7 +166,7 @@ export default function TermsPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Email:</strong>{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>
             </li>
             <li><strong>Address:</strong> 1111 Brickell Ave, Suite 1700, Miami, FL 33131</li>
             <li><strong>Phone:</strong> (786) 505-0907</li>

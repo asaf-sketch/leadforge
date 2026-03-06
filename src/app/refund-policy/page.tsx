@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#fafaf9]">
       <Navbar />
 
       <div className="mx-auto max-w-3xl px-6 py-20">
@@ -46,7 +46,7 @@ export default function RefundPolicyPage() {
           <p>
             You may cancel your subscription at any time. There are no long-term contracts or cancellation
             penalties. To cancel, simply send a written notice to{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>.
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>.
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Cancellation takes effect at the end of your current billing period.</li>
@@ -65,7 +65,7 @@ export default function RefundPolicyPage() {
             <li>The refund request must be made within 7 calendar days of your purchase date.</li>
             <li>No prospect research, email copywriting, or campaign sending may have been started.</li>
             <li>Contact us at{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>{" "}
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>{" "}
               to request the refund.
             </li>
           </ul>
@@ -78,7 +78,7 @@ export default function RefundPolicyPage() {
           <p>
             We believe in resolving issues directly and promptly. If you believe you were charged in error,
             or if you are dissatisfied with any aspect of our billing, please contact us at{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>{" "}
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>{" "}
             <strong>before</strong> initiating a chargeback or dispute with your bank or credit card company.
           </p>
           <p>
@@ -86,7 +86,7 @@ export default function RefundPolicyPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Email us at{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>{" "}
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>{" "}
               with your account details and a description of the issue.
             </li>
             <li>We will acknowledge your request within 1 business day.</li>
@@ -103,7 +103,7 @@ export default function RefundPolicyPage() {
             If a billing error occurs (such as a duplicate charge, incorrect amount, or charge after
             cancellation), we will promptly correct the error and issue a full refund for any overcharge.
             Please notify us at{" "}
-            <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>{" "}
+            <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>{" "}
             as soon as you notice a billing discrepancy. We review billing records regularly, but your prompt
             notification helps us resolve issues faster.
           </p>
@@ -125,7 +125,7 @@ export default function RefundPolicyPage() {
           </p>
           <ul className="list-none pl-0 space-y-1">
             <li><strong>Email:</strong>{" "}
-              <a href="mailto:hello@leadforge.ai" className="text-emerald-600 underline">hello@leadforge.ai</a>
+              <a href="mailto:hello@leadforge.ai" className="text-indigo-600 underline">hello@leadforge.ai</a>
             </li>
             <li><strong>Address:</strong> 1111 Brickell Ave, Suite 1700, Miami, FL 33131</li>
             <li><strong>Phone:</strong> (786) 505-0907</li>
