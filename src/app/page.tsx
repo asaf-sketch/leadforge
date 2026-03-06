@@ -248,44 +248,9 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Trusted by */}
-          <div className="mt-16">
-            <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-gray-300 text-center mb-5">
-              Trusted by B2B companies across industries
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              {["BrightClean Commercial", "TechVault Solutions", "Apex Consulting", "GreenField Landscaping", "DataSync Analytics", "Pacific Legal Partners"].map((name) => (
-                <span key={name} className="text-[13px] font-semibold text-gray-300 tracking-tight hover:text-gray-400 transition-colors duration-200">
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* ── Results Bar ─────────────────────────────────────── */}
-      <section className="px-6 pb-24">
-        <div className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-gray-100 bg-gray-50/50 overflow-hidden divide-x divide-y lg:divide-y-0 divide-gray-100">
-            {[
-              { value: "2,500+", label: "Prospects reached" },
-              { value: "38%", label: "Average open rate" },
-              { value: "12%", label: "Reply rate" },
-              { value: "6", label: "Active clients" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center py-8 px-4">
-                <span className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
-                  {stat.value}
-                </span>
-                <span className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-gray-400">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── Services ───────────────────────────────────────────── */}
       <section id="services" className="px-6 pb-28">
@@ -351,36 +316,35 @@ export default function LandingPage() {
             <div className="border-b border-gray-100 px-6 py-4 space-y-1.5">
               <div className="flex items-center justify-between">
                 <p className="text-[15px] font-semibold text-gray-900">
-                  Quick question about Acme&apos;s growth plans
+                  Quick question about your expansion plans
                 </p>
                 <span className="text-[11px] text-gray-400">2:14 PM</span>
               </div>
               <div className="flex gap-6">
                 <p className="text-[12px] text-gray-400">
-                  <span className="text-gray-500">From:</span> sarah@brightclean-services.com
+                  <span className="text-gray-500">From:</span> you@your-company.com
                 </p>
                 <p className="text-[12px] text-gray-400">
-                  <span className="text-gray-500">To:</span> john@acme-facilities.com
+                  <span className="text-gray-500">To:</span> prospect@their-company.com
                 </p>
               </div>
             </div>
             {/* Email body */}
             <div className="px-6 py-6 text-[14px] leading-[1.75] text-gray-600">
-              <p>Hi John,</p>
+              <p>Hi [First Name],</p>
               <br />
               <p>
-                Saw that Acme Facilities just signed the new downtown Phoenix
-                complex &mdash; congrats, that&apos;s a big win. Managing
-                janitorial for 200K+ sqft across multiple tenants is exactly
-                the kind of project we specialize in.
+                Saw that [Company] just expanded into the Dallas market
+                &mdash; congrats on the growth. Scaling operations across
+                multiple locations is exactly the kind of challenge
+                we help companies solve.
               </p>
               <br />
               <p>
-                We&apos;ve been handling commercial cleaning for Class A office
-                buildings in the Southwest for 8 years, and we just expanded our
-                crew capacity in the Phoenix metro. I&apos;d love to see if
-                there&apos;s a fit &mdash; even if it&apos;s just for overflow
-                or a specific building in the portfolio.
+                We&apos;ve been working with companies in [Industry] and
+                noticed you recently posted a role for [Relevant Position]
+                &mdash; usually a sign that demand is outpacing capacity.
+                I&apos;d love to see if there&apos;s a fit.
               </p>
               <br />
               <p>
@@ -390,16 +354,16 @@ export default function LandingPage() {
               <p className="text-gray-400">
                 Best,
                 <br />
-                Sarah Martinez
+                [Your Name]
                 <br />
-                BrightClean Commercial Services
+                [Your Company]
               </p>
             </div>
           </div>
 
           <div className="mt-6 flex items-center justify-center gap-2 text-[12px] text-gray-400">
             <Shield className="h-3.5 w-3.5" />
-            <span>Sent from your client&apos;s domain. Every message individually researched and crafted by AI.</span>
+            <span>Example email. Every real message is individually researched and personalized for each prospect.</span>
           </div>
         </div>
       </section>
@@ -469,62 +433,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Testimonials ──────────────────────────────────────── */}
-      <section className="px-6 pb-28">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-600 mb-4">
-              Client Results
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
-              Real results from real businesses.
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "LeadForge filled our pipeline with qualified facility managers in DFW. We landed 3 new contracts in the first month alone.",
-                name: "Mike Thornton",
-                title: "Owner, BrightClean Commercial",
-                metric: "3 new contracts",
-              },
-              {
-                quote: "The personalized emails actually sound like me. Prospects respond because it feels genuine, not like a mass blast. Game changer for our consulting practice.",
-                name: "Jason Park",
-                title: "Managing Partner, Apex Consulting",
-                metric: "12% reply rate",
-              },
-              {
-                quote: "We replaced a $60K/year SDR with LeadForge and got better results. The AI writes emails that reference real details about each prospect.",
-                name: "Alex Rivera",
-                title: "Founder, DataSync Analytics",
-                metric: "5 demos/month",
-              },
-            ].map((t) => (
-              <div key={t.name} className="rounded-2xl border border-gray-200 bg-white p-6 flex flex-col">
-                <div className="flex gap-1 mb-4">
-                  {[1,2,3,4,5].map((s) => (
-                    <svg key={s} className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-[14px] text-gray-600 leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
-                <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <div>
-                    <p className="text-[13px] font-semibold text-gray-900">{t.name}</p>
-                    <p className="text-[12px] text-gray-400">{t.title}</p>
-                  </div>
-                  <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-1">
-                    {t.metric}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── Trust Badges ───────────────────────────────────────── */}
       <section className="px-6 pb-20">
