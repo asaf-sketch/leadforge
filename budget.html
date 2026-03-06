@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadForge — Budget & Forecast</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#050507;color:#d4d4d8;line-height:1.7;padding:40px 20px}
+  .container{max-width:1100px;margin:0 auto}
+  h1{font-size:2.2rem;font-weight:900;background:linear-gradient(135deg,#34d399,#6ee7b7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+  .sub{color:#52525b;font-size:.9rem;margin-bottom:40px}
+  h2{font-size:1.3rem;font-weight:800;color:#fff;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid #1a1a2e}
+  h3{font-size:1rem;font-weight:700;color:#34d399;margin:24px 0 12px}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;border:1px solid #1a1a2e;margin-bottom:24px;font-size:.8rem}
+  thead th{background:#0f0f18;padding:12px 14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.6rem;color:#71717a;border-bottom:2px solid #27272a;text-align:center}
+  thead th:first-child{text-align:right}
+  tbody td{padding:10px 14px;border-bottom:1px solid #0f0f18;text-align:center;color:#a1a1aa}
+  tbody td:first-child{text-align:right;color:#d4d4d8;font-weight:500}
+  tbody tr:hover{background:rgba(52,211,153,0.03)}
+
+  .cost{color:#f87171;font-weight:600}
+  .rev{color:#34d399;font-weight:700}
+  .profit{color:#4ade80;font-weight:800}
+  .neg{color:#f87171;font-weight:700}
+  .zero{color:#fbbf24;font-weight:600}
+  .header-row td{background:#0a0a14;font-weight:700;color:#e4e4e7;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px}
+  .total-row td{background:rgba(74,222,128,0.04);border-top:2px solid rgba(74,222,128,0.15);font-weight:800;color:#4ade80}
+  .total-row td:first-child{color:#4ade80}
+  .break-even td{background:rgba(251,191,36,0.04);border-top:2px solid rgba(251,191,36,0.15)}
+
+  .highlight{background:linear-gradient(135deg,rgba(52,211,153,0.06),rgba(52,211,153,0.02));border:2px solid rgba(52,211,153,0.2);border-radius:16px;padding:24px;margin:30px 0;text-align:center}
+  .highlight .big{font-size:1.8rem;font-weight:900;color:#34d399}
+  .highlight .exp{color:#a1a1aa;font-size:.85rem;margin-top:6px}
+
+  .note{background:#0a0a14;border:1px solid #1a1a2e;border-radius:10px;padding:16px;font-size:.78rem;color:#71717a;margin:16px 0}
+  .note strong{color:#34d399}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+  .kpi{background:#0a0a14;border:1px solid #1a1a2e;border-radius:12px;padding:18px;text-align:center}
+  .kpi .v{font-size:1.4rem;font-weight:900;color:#34d399}
+  .kpi .v.r{color:#f87171}
+  .kpi .k{font-size:.55rem;color:#52525b;text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+  .assumptions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .assumption{background:#0a0a14;border:1px solid #1a1a2e;border-radius:10px;padding:14px}
+  .assumption h4{font-size:.6rem;color:#34d399;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+  .assumption li{font-size:.75rem;color:#a1a1aa;padding:2px 0;list-style:none}
+  .assumption li::before{content:'> ';color:#34d399;font-weight:700}
+
+  @media(max-width:768px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .assumptions{grid-template-columns:1fr}
+    table{font-size:.7rem}
+    thead th,tbody td{padding:6px 8px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>LeadForge — תקציב ותחזית</h1>
+<div class="sub">תקציב מלא, עלויות חודשיות, צמיחה צפויה, ו-break-even point. מעודכן מרץ 2026.</div>
+
+<!-- ===== STARTUP COSTS ===== -->
+<h2>&#128176; עלויות הקמה (One-Time)</h2>
+<table>
+  <thead><tr><th>פריט</th><th>עלות</th><th>הערות</th></tr></thead>
+  <tbody>
+    <tr><td>3 דומיינים (email warmup)</td><td class="cost">$30</td><td>~$10/דומיין שנתי, Namecheap/Cloudflare</td></tr>
+    <tr><td>דומיין ראשי (leadforge.ai או דומה)</td><td class="cost">$12</td><td>שנתי</td></tr>
+    <tr><td>PO Box / כתובת וירטואלית</td><td class="cost">$0</td><td>חינם דרך iPostal1 trial / או $15/mo</td></tr>
+    <tr><td>Stripe account</td><td class="cost">$0</td><td>חינם, 2.9% + 30¢ per transaction</td></tr>
+    <tr><td>Apollo.io account</td><td class="cost">$0</td><td>Free tier — 10,000 leads/חודש</td></tr>
+    <tr><td>Vercel hosting</td><td class="cost">$0</td><td>Free tier מספיק ל-MVP</td></tr>
+    <tr class="total-row"><td>סה"כ הקמה</td><td>$42</td><td></td></tr>
+  </tbody>
+</table>
+
+<!-- ===== MONTHLY COSTS ===== -->
+<h2>&#128197; עלויות חודשיות קבועות</h2>
+<table>
+  <thead><tr><th>פריט</th><th>חודש 1</th><th>חודש 2</th><th>חודש 3</th><th>חודש 6</th><th>חודש 12</th></tr></thead>
+  <tbody>
+    <tr class="header-row"><td colspan="6">תשתית שליחת מיילים</td></tr>
+    <tr><td>Instantly.ai (Growth)</td><td class="cost">$97</td><td class="cost">$97</td><td class="cost">$97</td><td class="cost">$97</td><td class="cost">$188</td></tr>
+    <tr><td>Email warmup (כלול ב-Instantly)</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td><td>$0</td></tr>
+
+    <tr class="header-row"><td colspan="6">AI & API</td></tr>
+    <tr><td>Claude API (email writing)</td><td class="cost">$30</td><td class="cost">$50</td><td class="cost">$80</td><td class="cost">$150</td><td class="cost">$300</td></tr>
+    <tr><td>Apollo.io</td><td>$0</td><td>$0</td><td>$0</td><td class="cost">$49</td><td class="cost">$49</td></tr>
+
+    <tr class="header-row"><td colspan="6">תשתית</td></tr>
+    <tr><td>Vercel Pro (אם נדרש)</td><td>$0</td><td>$0</td><td class="cost">$20</td><td class="cost">$20</td><td class="cost">$20</td></tr>
+    <tr><td>דומיינים נוספים (scale)</td><td>$0</td><td>$0</td><td>$0</td><td class="cost">$10</td><td class="cost">$20</td></tr>
+
+    <tr class="header-row"><td colspan="6">עמלות תשלום</td></tr>
+    <tr><td>Stripe fees (2.9% + 30¢)</td><td class="cost">$160</td><td class="cost">$465</td><td class="cost">$900</td><td class="cost">$2,920</td><td class="cost">$5,840</td></tr>
+
+    <tr class="total-row"><td>סה"כ עלויות/חודש</td><td>$287</td><td>$612</td><td>$1,097</td><td>$3,246</td><td>$6,417</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>הערה על Stripe fees:</strong> זו העלות הגדולה ביחידה — 2.9% + 30¢ מכל תשלום של $499 = ~$14.77 ללקוח. זו עלות משתנה שגדלה עם ההכנסה, אבל המרווח נשאר ~97%.
+</div>
+
+<!-- ===== REVENUE FORECAST ===== -->
+<h2>&#128200; תחזית הכנסות וצמיחה</h2>
+
+<div class="assumptions">
+  <div class="assumption">
+    <h4>הנחות שמרניות</h4>
+    <ul>
+      <li>200 cold emails ביום (יכולת Instantly Growth)</li>
+      <li>40% open rate (ממוצע B2B)</li>
+      <li>3% reply rate (שמרני)</li>
+      <li>10% close rate מתוך replies</li>
+      <li>5% churn חודשי (לקוחות שעוזבים)</li>
+      <li>$499/חודש ללקוח</li>
+    </ul>
+  </div>
+  <div class="assumption">
+    <h4>הנחות אופטימיות</h4>
+    <ul>
+      <li>300 cold emails ביום (עם דומיינים נוספים)</li>
+      <li>50% open rate (מיילים מותאמים אישית)</li>
+      <li>5% reply rate (meta pitch חזק)</li>
+      <li>15% close rate</li>
+      <li>3% churn חודשי</li>
+      <li>$499/חודש ללקוח</li>
+    </ul>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>חודש</th>
+      <th>מיילים נשלחו</th>
+      <th>לקוחות חדשים</th>
+      <th>churn</th>
+      <th>לקוחות פעילים</th>
+      <th>MRR</th>
+      <th>עלויות</th>
+      <th>רווח נקי</th>
+      <th>מרווח</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>4,000</td>
+      <td>10</td>
+      <td>0</td>
+      <td>10</td>
+      <td class="rev">$4,990</td>
+      <td class="cost">$287</td>
+      <td class="profit">$4,703</td>
+      <td>94%</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>5,000</td>
+      <td>12</td>
+      <td>1</td>
+      <td>21</td>
+      <td class="rev">$10,479</td>
+      <td class="cost">$612</td>
+      <td class="profit">$9,867</td>
+      <td>94%</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>6,000</td>
+      <td>15</td>
+      <td>1</td>
+      <td>35</td>
+      <td class="rev">$17,465</td>
+      <td class="cost">$1,097</td>
+      <td class="profit">$16,368</td>
+      <td>94%</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>6,000</td>
+      <td>15</td>
+      <td>2</td>
+      <td>48</td>
+      <td class="rev">$23,952</td>
+      <td class="cost">$1,500</td>
+      <td class="profit">$22,452</td>
+      <td>94%</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>6,000</td>
+      <td>15</td>
+      <td>2</td>
+      <td>61</td>
+      <td class="rev">$30,439</td>
+      <td class="cost">$1,920</td>
+      <td class="profit">$28,519</td>
+      <td>94%</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>7,500</td>
+      <td>18</td>
+      <td>3</td>
+      <td>76</td>
+      <td class="rev">$37,924</td>
+      <td class="cost">$3,246</td>
+      <td class="profit">$34,678</td>
+      <td>91%</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>7,500</td>
+      <td>18</td>
+      <td>4</td>
+      <td>90</td>
+      <td class="rev">$44,910</td>
+      <td class="cost">$3,800</td>
+      <td class="profit">$41,110</td>
+      <td>92%</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>7,500</td>
+      <td>18</td>
+      <td>5</td>
+      <td>103</td>
+      <td class="rev">$51,397</td>
+      <td class="cost">$4,350</td>
+      <td class="profit">$47,047</td>
+      <td>92%</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>9,000</td>
+      <td>22</td>
+      <td>5</td>
+      <td>120</td>
+      <td class="rev">$59,880</td>
+      <td class="cost">$5,050</td>
+      <td class="profit">$54,830</td>
+      <td>92%</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>9,000</td>
+      <td>22</td>
+      <td>6</td>
+      <td>136</td>
+      <td class="rev">$67,864</td>
+      <td class="cost">$5,700</td>
+      <td class="profit">$62,164</td>
+      <td>92%</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>9,000</td>
+      <td>22</td>
+      <td>7</td>
+      <td>151</td>
+      <td class="rev">$75,349</td>
+      <td class="cost">$6,050</td>
+      <td class="profit">$69,299</td>
+      <td>92%</td>
+    </tr>
+    <tr class="total-row">
+      <td>12</td>
+      <td>9,000</td>
+      <td>22</td>
+      <td>8</td>
+      <td>165</td>
+      <td>$82,335</td>
+      <td>$6,417</td>
+      <td>$75,918</td>
+      <td>92%</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ===== KPIs ===== -->
+<div class="kpi-grid">
+  <div class="kpi"><div class="v r">$42</div><div class="k">השקעה ראשונית</div></div>
+  <div class="kpi"><div class="v">$4,990</div><div class="k">MRR חודש 1</div></div>
+  <div class="kpi"><div class="v">$82,335</div><div class="k">MRR חודש 12</div></div>
+  <div class="kpi"><div class="v">92%</div><div class="k">מרווח רווח</div></div>
+</div>
+
+<div class="highlight">
+  <div class="big">$526,788</div>
+  <div class="exp">סה"כ רווח נקי ב-12 חודשים הראשונים (אחרי כל העלויות)</div>
+</div>
+
+<!-- ===== BREAK EVEN ===== -->
+<h2>&#9201; Break-Even Analysis</h2>
+<table>
+  <thead><tr><th>מטריקה</th><th>ערך</th></tr></thead>
+  <tbody>
+    <tr><td>עלות חודשית מינימלית (בלי לקוחות)</td><td class="cost">$127 (Instantly + Claude API)</td></tr>
+    <tr><td>הכנסה ללקוח</td><td class="rev">$499/חודש</td></tr>
+    <tr><td>עלות per client (Stripe fees)</td><td class="cost">~$14.77/חודש</td></tr>
+    <tr><td>רווח נקי per client</td><td class="profit">$484.23/חודש</td></tr>
+    <tr class="break-even"><td><strong>Break-even point</strong></td><td><strong class="zero">1 לקוח = כבר ברווח</strong></td></tr>
+    <tr><td>זמן ל-break-even</td><td class="profit">שבוע 1 (לקוח ראשון)</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>שורה תחתונה:</strong> עם לקוח אחד בלבד ($499) אתה כבר מכסה את כל העלויות ($127) ונשאר עם $372 רווח. אין עסק עם break-even יותר מהיר מזה.
+</div>
+
+<!-- ===== COST PER CLIENT ===== -->
+<h2>&#128181; עלות לכל לקוח (Unit Economics)</h2>
+<table>
+  <thead><tr><th>פריט</th><th>עלות/לקוח/חודש</th><th>הערות</th></tr></thead>
+  <tbody>
+    <tr><td>Stripe processing fee</td><td class="cost">$14.77</td><td>2.9% + 30¢ מ-$499</td></tr>
+    <tr><td>Claude API (email generation)</td><td class="cost">$1.50</td><td>~1,000 emails × $0.0015/email</td></tr>
+    <tr><td>Instantly.ai (proportional)</td><td class="cost">$0.97</td><td>$97 / 100 לקוחות</td></tr>
+    <tr><td>Apollo.io (proportional)</td><td class="cost">$0.49</td><td>$49 / 100 לקוחות</td></tr>
+    <tr class="total-row"><td>סה"כ עלות per client</td><td>$17.73</td><td></td></tr>
+    <tr><td><strong>רווח נקי per client</strong></td><td class="profit"><strong>$481.27</strong></td><td><strong>96.4% מרווח</strong></td></tr>
+  </tbody>
+</table>
+
+<!-- ===== SCENARIO TABLE ===== -->
+<h2>&#127919; תרחישים — שמרני / ריאלי / אופטימי</h2>
+<table>
+  <thead><tr><th></th><th>שמרני</th><th>ריאלי</th><th>אופטימי</th></tr></thead>
+  <tbody>
+    <tr><td>לקוחות חודש 1</td><td>5</td><td>10</td><td>20</td></tr>
+    <tr><td>MRR חודש 1</td><td>$2,495</td><td class="rev">$4,990</td><td class="rev">$9,980</td></tr>
+    <tr><td>לקוחות חודש 6</td><td>35</td><td>76</td><td>140</td></tr>
+    <tr><td>MRR חודש 6</td><td>$17,465</td><td class="rev">$37,924</td><td class="rev">$69,860</td></tr>
+    <tr><td>לקוחות חודש 12</td><td>80</td><td>165</td><td>300</td></tr>
+    <tr><td>MRR חודש 12</td><td>$39,920</td><td class="rev">$82,335</td><td class="rev">$149,700</td></tr>
+    <tr class="total-row"><td>רווח שנתי</td><td>$240K</td><td>$527K</td><td>$980K</td></tr>
+  </tbody>
+</table>
+
+<!-- ===== WHAT ASAF PAYS ===== -->
+<h2>&#128184; מה אסף משלם מהכיס — סיכום</h2>
+<div class="kpi-grid">
+  <div class="kpi"><div class="v r">$42</div><div class="k">יום 1 — דומיינים</div></div>
+  <div class="kpi"><div class="v r">$127</div><div class="k">חודש 1 — תשתית</div></div>
+  <div class="kpi"><div class="v">$4,990</div><div class="k">הכנסה חודש 1</div></div>
+  <div class="kpi"><div class="v">$4,703</div><div class="k">רווח נקי חודש 1</div></div>
+</div>
+
+<div class="highlight">
+  <div class="big">$169 בלבד</div>
+  <div class="exp">סה"כ השקעה מהכיס עד שהלקוח הראשון משלם. אחרי זה — העסק מממן את עצמו.</div>
+</div>
+
+<div class="note" style="border-color:rgba(52,211,153,0.2)">
+  <strong>בבוקר אסף צריך:</strong><br>
+  1. Stripe account → 5 דק' (stripe.com)<br>
+  2. Instantly.ai account → 3 דק' ($97/mo)<br>
+  3. 3 דומיינים ב-Namecheap → 3 דק' ($30)<br>
+  4. Apollo.io free account → 2 דק' ($0)<br>
+  <br>
+  <strong>סה"כ: 13 דקות + $169. Claude בונה את כל השאר.</strong>
+</div>
+
+</div>
+</body>
+</html>

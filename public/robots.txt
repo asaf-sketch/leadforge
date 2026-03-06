@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Internal pages — do not index
+Disallow: /financials
+Disallow: /operations
+Disallow: /launch-setup
+Disallow: /admin
+
+# Sitemap
+Sitemap: https://leadforge.ai/sitemap.xml

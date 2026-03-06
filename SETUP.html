@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadForge — הוראות הפעלה</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#050507;color:#d4d4d8;line-height:1.8;padding:40px 20px}
+  .container{max-width:800px;margin:0 auto}
+  h1{font-size:2rem;font-weight:900;color:#34d399;margin-bottom:8px}
+  .sub{color:#52525b;margin-bottom:40px}
+  h2{font-size:1.2rem;font-weight:800;color:#fff;margin:36px 0 16px;padding:12px 16px;background:#0a0a10;border:1px solid #1a1a2e;border-radius:10px;display:flex;align-items:center;gap:12px}
+  .num{background:#34d399;color:#050507;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0}
+  .time{margin-right:auto;font-size:.7rem;color:#52525b;font-weight:500}
+  .steps{background:#0a0a10;border:1px solid #1a1a2e;border-radius:12px;padding:20px;margin-bottom:16px}
+  .steps ol{padding-right:20px}
+  .steps li{margin-bottom:10px;color:#a1a1aa;font-size:.85rem}
+  .steps li strong{color:#fff}
+  .steps a{color:#34d399;text-decoration:underline}
+  code{background:#08080f;border:1px solid #1a1a2e;border-radius:6px;padding:2px 8px;font-size:.8rem;color:#34d399;font-family:'SF Mono','Fira Code',monospace}
+  .cmd{background:#08080f;border:1px solid #1a1a2e;border-radius:10px;padding:14px 18px;margin:12px 0;direction:ltr;text-align:left;font-family:'SF Mono','Fira Code',monospace;font-size:.82rem;color:#34d399;overflow-x:auto}
+  .warn{background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.15);border-radius:10px;padding:14px;margin:12px 0;font-size:.8rem;color:#fbbf24}
+  .done{background:rgba(52,211,153,0.05);border:2px solid rgba(52,211,153,0.2);border-radius:16px;padding:28px;text-align:center;margin:40px 0}
+  .done h3{font-size:1.3rem;font-weight:900;color:#34d399;margin-bottom:8px}
+  .done p{color:#71717a;font-size:.85rem}
+  .env-table{width:100%;border-collapse:collapse;font-size:.8rem;margin:12px 0}
+  .env-table th{text-align:right;padding:8px;background:#08080f;color:#71717a;font-size:.65rem;text-transform:uppercase;letter-spacing:1px}
+  .env-table td{padding:8px;border-bottom:1px solid #0f0f18}
+  .env-table td:first-child{color:#34d399;font-family:'SF Mono','Fira Code',monospace;direction:ltr;text-align:left}
+  .env-table td:last-child{color:#a1a1aa}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>LeadForge — הוראות הפעלה</h1>
+<div class="sub">בוקר טוב אסף! הכל מוכן. 5 שלבים, 15 דקות, ויוצאים לדרך.</div>
+
+<!-- STEP 1 -->
+<h2><div class="num">1</div>Stripe — חשבון תשלומים<div class="time">5 דק'</div></h2>
+<div class="steps">
+  <ol>
+    <li>נכנסים ל-<a href="https://dashboard.stripe.com/register" target="_blank">stripe.com/register</a> ונרשמים</li>
+    <li>אחרי הרשמה → נכנסים ל-<strong>Developers → API Keys</strong></li>
+    <li>מעתיקים את <strong>Secret Key</strong> (מתחיל ב-<code>sk_live_</code> או <code>sk_test_</code>)</li>
+    <li>מעתיקים את <strong>Publishable Key</strong> (מתחיל ב-<code>pk_live_</code> או <code>pk_test_</code>)</li>
+    <li>נכנסים ל-<strong>Developers → Webhooks → Add endpoint</strong></li>
+    <li>URL: <code>https://YOUR-DOMAIN.com/api/stripe/webhook</code></li>
+    <li>Events: בוחרים <code>checkout.session.completed</code> ו-<code>customer.subscription.deleted</code></li>
+    <li>מעתיקים את <strong>Webhook signing secret</strong> (מתחיל ב-<code>whsec_</code>)</li>
+  </ol>
+</div>
+<div class="warn">&#9888; טיפ: אפשר להתחיל עם Test Mode כדי לבדוק שהכל עובד, ואז לעבור ל-Live.</div>
+
+<!-- STEP 2 -->
+<h2><div class="num">2</div>Instantly.ai — שליחת מיילים<div class="time">3 דק'</div></h2>
+<div class="steps">
+  <ol>
+    <li>נכנסים ל-<a href="https://instantly.ai" target="_blank">instantly.ai</a> ונרשמים (Growth Plan — $97/חודש)</li>
+    <li>נכנסים ל-<strong>Settings → Integrations → API</strong></li>
+    <li>מעתיקים את <strong>API Key</strong></li>
+    <li>מוסיפים את חשבונות המייל שלכם (אחרי קניית דומיינים בשלב 3)</li>
+  </ol>
+</div>
+
+<!-- STEP 3 -->
+<h2><div class="num">3</div>3 דומיינים למייל<div class="time">3 דק'</div></h2>
+<div class="steps">
+  <ol>
+    <li>נכנסים ל-<a href="https://www.namecheap.com" target="_blank">namecheap.com</a></li>
+    <li>קונים 3 דומיינים דומים, למשל:
+      <br><code>leadforge-outreach.com</code>
+      <br><code>getleadforge.com</code>
+      <br><code>leadforge-ai.com</code>
+    </li>
+    <li>עלות: ~$10 לדומיין = <strong>$30 סה"כ</strong></li>
+    <li>מגדירים מיילים (Google Workspace $6/mo או Zoho Mail חינם)</li>
+    <li>מחברים את המיילים ל-Instantly.ai ומפעילים warmup</li>
+  </ol>
+</div>
+<div class="warn">&#9888; חשוב: ה-warmup לוקח 2-3 שבועות עד שהמיילים מוכנים לשליחה מלאה. אפשר להתחיל עם 20-30 מיילים ביום ולהעלות בהדרגה.</div>
+
+<!-- STEP 4 -->
+<h2><div class="num">4</div>Apollo.io — מציאת לידים<div class="time">2 דק'</div></h2>
+<div class="steps">
+  <ol>
+    <li>נכנסים ל-<a href="https://www.apollo.io" target="_blank">apollo.io</a> ונרשמים (חינם!)</li>
+    <li>נכנסים ל-<strong>Settings → Integrations → API</strong></li>
+    <li>מעתיקים את <strong>API Key</strong></li>
+    <li>Free plan = 10,000 leads/חודש — מספיק בגדול!</li>
+  </ol>
+</div>
+
+<!-- STEP 5 -->
+<h2><div class="num">5</div>הפעלת המערכת<div class="time">2 דק'</div></h2>
+<div class="steps">
+  <ol>
+    <li>פותחים טרמינל ונכנסים לתיקיית הפרויקט:</li>
+  </ol>
+  <div class="cmd">cd "/Users/shunaginsburg/Desktop/claudeterminal /leadforge"</div>
+  <ol start="2">
+    <li>פותחים את קובץ <code>.env.local</code> ומדביקים את כל המפתחות:</li>
+  </ol>
+</div>
+
+<table class="env-table">
+  <thead><tr><th>משתנה</th><th>מאיפה?</th></tr></thead>
+  <tbody>
+    <tr><td>STRIPE_SECRET_KEY</td><td>Stripe Dashboard → Developers → API Keys</td></tr>
+    <tr><td>STRIPE_PUBLISHABLE_KEY</td><td>Stripe Dashboard → Developers → API Keys</td></tr>
+    <tr><td>STRIPE_WEBHOOK_SECRET</td><td>Stripe Dashboard → Developers → Webhooks</td></tr>
+    <tr><td>ANTHROPIC_API_KEY</td><td>console.anthropic.com → API Keys</td></tr>
+    <tr><td>APOLLO_API_KEY</td><td>Apollo.io → Settings → API</td></tr>
+    <tr><td>INSTANTLY_API_KEY</td><td>Instantly.ai → Settings → Integrations → API</td></tr>
+  </tbody>
+</table>
+
+<div class="steps" style="margin-top:16px">
+  <ol start="3">
+    <li>מריצים את המערכת:</li>
+  </ol>
+  <div class="cmd">npm run dev</div>
+  <ol start="4">
+    <li>פותחים בדפדפן: <code>http://localhost:3000</code> — רואים את ה-landing page</li>
+    <li>בודקים את ה-admin: <code>http://localhost:3000/admin</code> (סיסמה: <code>leadforge-admin-2026</code>)</li>
+    <li>להפעלת הOutreach (מוצא עסקים ושולח מיילים על LeadForge):</li>
+  </ol>
+  <div class="cmd">npm run outreach</div>
+  <ol start="7">
+    <li>להרצת campaigns עבור לקוחות משלמים:</li>
+  </ol>
+  <div class="cmd">npm run run-campaigns</div>
+</div>
+
+<!-- DONE -->
+<div class="done">
+  <h3>&#127881; זהו! המערכת מוכנה.</h3>
+  <p>
+    Landing page עובד ← לקוחות משלמים $499/חודש ← AI מוצא להם לידים ← הכל אוטומטי.<br><br>
+    <strong style="color:#34d399">הצעד הבא:</strong> חבר את המפתחות, הרץ <code>npm run dev</code>, ותגיד לי לשלוח את האאוטריצ' הראשון.
+  </p>
+</div>
+
+</div>
+</body>
+</html>
