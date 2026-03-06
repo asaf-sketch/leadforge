@@ -635,10 +635,37 @@ export default function LandingPage() {
             <div className="flex items-center justify-center gap-3">
               <span className="text-[11px] text-gray-300 uppercase tracking-wider">Secured by</span>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center rounded-md bg-gray-50 border border-gray-200 px-2 py-1 text-[11px] font-bold text-[#635BFF]">stripe</span>
-                <span className="inline-flex items-center rounded-md bg-gray-50 border border-gray-200 px-2 py-1 text-[11px] font-bold text-[#1A1F71]">VISA</span>
-                <span className="inline-flex items-center rounded-md bg-gray-50 border border-gray-200 px-2 py-1 text-[11px] font-bold text-[#EB001B]">MC</span>
-                <span className="inline-flex items-center rounded-md bg-gray-50 border border-gray-200 px-2 py-1 text-[11px] font-bold text-[#006FCF]">AMEX</span>
+                {/* Stripe */}
+                <span className="inline-flex items-center rounded-md bg-white border border-gray-200 px-2.5 py-1.5">
+                  <svg width="40" height="16" viewBox="0 0 60 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fillRule="evenodd" clipRule="evenodd" d="M60 12.8C60 8.56 57.96 5.2 54.04 5.2C50.1 5.2 47.72 8.56 47.72 12.76C47.72 17.68 50.52 20.36 54.52 20.36C56.48 20.36 57.96 19.88 59.08 19.2V15.96C57.96 16.56 56.68 16.92 55.08 16.92C53.52 16.92 52.12 16.36 51.96 14.44H59.96C59.96 14.2 60 13.28 60 12.8ZM51.88 11.36C51.88 9.52 52.96 8.56 54.04 8.56C55.08 8.56 56.12 9.52 56.12 11.36H51.88ZM41.32 5.2C39.72 5.2 38.68 5.96 38.12 6.48L37.92 5.44H34.36V24.8L38.28 24L38.3 19.24C38.88 19.68 39.72 20.32 41.28 20.32C44.44 20.32 47.28 17.84 47.28 12.6C47.24 7.8 44.36 5.2 41.32 5.2ZM40.44 16.8C39.36 16.8 38.72 16.4 38.3 15.92L38.28 9.68C38.72 9.16 39.4 8.76 40.44 8.76C42.08 8.76 43.24 10.56 43.24 12.76C43.24 15.04 42.12 16.8 40.44 16.8ZM29.08 4.2L33.04 3.4V0L29.08 0.76V4.2ZM29.08 5.48H33.04V20.04H29.08V5.48ZM24.68 6.64L24.44 5.48H20.96V20.04H24.88V9.8C25.8 8.64 27.36 8.88 27.84 9.04V5.48C27.32 5.28 25.56 4.92 24.68 6.64ZM16.68 1.56L12.84 2.32L12.82 16.16C12.82 18.56 14.62 20.36 17.02 20.36C18.34 20.36 19.3 20.12 19.82 19.84V16.52C19.32 16.72 16.68 17.48 16.68 15.08V8.92H19.82V5.48H16.68V1.56ZM4.56 9.68C4.56 9 5.12 8.72 6.04 8.72C7.36 8.72 9.04 9.12 10.36 9.84V6.12C8.92 5.56 7.52 5.32 6.04 5.32C2.44 5.32 0 7.24 0 10.2C0 14.84 6.36 14.12 6.36 16.16C6.36 16.96 5.68 17.24 4.72 17.24C3.28 17.24 1.4 16.64 0 15.84V19.6C1.56 20.28 3.16 20.56 4.72 20.56C8.4 20.56 10.96 18.72 10.96 15.72C10.92 10.68 4.56 11.56 4.56 9.68Z" fill="#635BFF"/>
+                  </svg>
+                </span>
+                {/* Visa */}
+                <span className="inline-flex items-center rounded-md bg-white border border-gray-200 px-2.5 py-1.5">
+                  <svg width="40" height="13" viewBox="0 0 780 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M293.2 348.73L331.54 152.47H390.13L351.78 348.73H293.2Z" fill="#1A1F71"/>
+                    <path d="M560.58 158.93C548.5 154.23 529.59 149.13 506.42 149.13C448.54 149.13 407.58 179.63 407.28 223.13C406.68 255.73 437.18 273.83 460.08 284.73C483.58 295.93 491.68 303.13 491.58 313.23C491.38 328.83 472.68 335.83 455.28 335.83C431.28 335.83 418.58 332.53 399.08 324.03L391.68 320.53L383.68 367.53C397.68 373.83 423.28 379.33 449.88 379.63C511.48 379.63 551.58 349.43 552.08 303.43C552.28 277.43 535.88 257.53 500.48 241.13C479.48 230.63 466.68 223.63 466.68 212.73C466.88 202.83 477.88 192.73 501.98 192.73C521.78 192.43 536.38 196.93 547.78 201.63L553.28 204.23L561.48 158.93" fill="#1A1F71"/>
+                    <path d="M648.88 152.47C635.38 152.47 625.38 153.17 619.18 166.67L533.38 348.73H594.88L607.08 314.13H681.68L688.88 348.73H743.18L695.28 152.47H648.88ZM623.28 272.73C627.68 261.33 645.98 213.43 645.98 213.43C645.68 213.93 650.38 201.83 653.08 194.33L656.88 211.53C656.88 211.53 667.88 262.33 670.28 272.73H623.28Z" fill="#1A1F71"/>
+                    <path d="M247.58 152.47L190.08 284.43L183.98 253.73C173.68 220.93 143.08 185.43 109.18 167.73L161.88 348.53H223.88L309.68 152.47H247.58Z" fill="#1A1F71"/>
+                    <path d="M146.92 152.47H52.92L52.12 156.93C125.72 174.93 174.32 218.13 191.52 270.03L173.92 167.03C170.82 153.53 160.52 152.87 146.92 152.47Z" fill="#F9A533"/>
+                  </svg>
+                </span>
+                {/* Mastercard */}
+                <span className="inline-flex items-center rounded-md bg-white border border-gray-200 px-2.5 py-1.5">
+                  <svg width="36" height="22" viewBox="0 0 152 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="50" fill="#EB001B"/>
+                    <circle cx="102" cy="50" r="50" fill="#F79E1B"/>
+                    <path d="M76 14.9C85.4 22.5 91.2 34.3 91.2 47.5C91.2 60.7 85.4 72.5 76 80.1C66.6 72.5 60.8 60.7 60.8 47.5C60.8 34.3 66.6 22.5 76 14.9Z" fill="#FF5F00"/>
+                  </svg>
+                </span>
+                {/* Amex */}
+                <span className="inline-flex items-center rounded-md bg-white border border-gray-200 px-2.5 py-1.5">
+                  <svg width="36" height="22" viewBox="0 0 152 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="152" height="100" rx="8" fill="#006FCF"/>
+                    <path d="M29 70L42 30H56L69 70H55L52 61H38L35 70H29ZM41 52H50L45.5 38L41 52ZM72 70V30H93L100 55L107 30H128V70H117V40L108 70H92L83 40V70H72Z" fill="white"/>
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
